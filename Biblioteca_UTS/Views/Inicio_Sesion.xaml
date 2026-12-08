@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Biblioteca_UTS.Views.NewPage1"
+             x:Class="Biblioteca_UTS.Views.Inicio_Sesion"
              Shell.NavBarIsVisible="False"
              BackgroundColor="#FAF2F4">
 
@@ -56,6 +56,7 @@
                                HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Grid>
+
                 <!-- Formulario -->
                 <VerticalStackLayout Padding="28,20,28,30" Spacing="16">
 
@@ -66,16 +67,12 @@
                            HorizontalOptions="Center"
                            Margin="0,0,0,10" />
 
-                    <!-- Grupo: Correo -->
+                    <!-- Grupo: Correo o Usuario -->
                     <VerticalStackLayout Spacing="6">
-                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
-                       
-                            <Label Text="Correo"
-                                   TextColor="#6A132F"
-                                   FontSize="15"
-                                   FontAttributes="Bold"
-                                   VerticalOptions="Center" />
-                        </HorizontalStackLayout>
+                        <Label Text="Correo o Usuario"
+                               TextColor="#6A132F"
+                               FontSize="15"
+                               FontAttributes="Bold" />
 
                         <Border BackgroundColor="White"
                                 Stroke="#D0C7CA"
@@ -86,7 +83,8 @@
                                 <RoundRectangle CornerRadius="12" />
                             </Border.StrokeShape>
 
-                            <Entry Placeholder="Ingresa tu usuario o correo"
+                            <Entry Text="{Binding UsuarioOCorreo}"
+                                   Placeholder="Ingresa tu usuario o correo"
                                    PlaceholderColor="#7A7A7A"
                                    TextColor="#222222"
                                    FontSize="16"
@@ -95,17 +93,12 @@
                         </Border>
                     </VerticalStackLayout>
 
-
                     <!-- Grupo: Contraseña -->
                     <VerticalStackLayout Spacing="6">
-                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
-                    
-                            <Label Text="Contraseña"
-                                   TextColor="#6A132F"
-                                   FontSize="15"
-                                   FontAttributes="Bold"
-                                   VerticalOptions="Center" />
-                        </HorizontalStackLayout>
+                        <Label Text="Contraseña"
+                               TextColor="#6A132F"
+                               FontSize="15"
+                               FontAttributes="Bold" />
 
                         <Border BackgroundColor="White"
                                 Stroke="#D0C7CA"
@@ -116,8 +109,9 @@
                                 <RoundRectangle CornerRadius="12" />
                             </Border.StrokeShape>
 
-                            <Entry Placeholder="Ingresa tu contraseña"
-                                   IsPassword="True"
+                            <Entry Text="{Binding Password}"
+                                   Placeholder="Ingresa tu contraseña"
+                                   IsPassword="{Binding OcultarPassword}"
                                    PlaceholderColor="#7A7A7A"
                                    TextColor="#222222"
                                    FontSize="16"
@@ -128,7 +122,8 @@
 
                     <!-- Checkbox: Mostrar contraseña -->
                     <HorizontalStackLayout Spacing="8" Margin="0,2,0,8">
-                        <CheckBox Color="#6A132F"
+                        <CheckBox IsChecked="{Binding MostrarPassword}"
+                                  Color="#6A132F"
                                   VerticalOptions="Center" />
                         <Label Text="Mostrar contraseña"
                                TextColor="#222222"
@@ -138,6 +133,7 @@
 
                     <!-- Botón Ingresar -->
                     <Button Text="Ingresar"
+                            Command="{Binding LoginCommand}"
                             BackgroundColor="#6A132F"
                             TextColor="White"
                             FontAttributes="Bold"
@@ -150,10 +146,99 @@
                            TextColor="#6A132F"
                            FontSize="14"
                            HorizontalOptions="Center"
-                           Margin="0,12,0,0" />
+                           Margin="0,12,0,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding RecuperarPasswordCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
 
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
+
+        <!-- MODAL 1: OLVIDÉ MI CONTRASEÑA -->
+        <Grid IsVisible="{Binding MostrarModalRecuperar}"
+              BackgroundColor="#801E1E1E"
+              ZIndex="10">
+
+            <Border BackgroundColor="#FAF2F4"
+                    Stroke="#6A132F"
+                    StrokeThickness="1.5"
+                    Margin="28"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="0">
+                    <Grid BackgroundColor="#6A132F" Padding="18,14">
+                        <Label Text="Recuperar contraseña"
+                               TextColor="White"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </Grid>
+
+                    <VerticalStackLayout Padding="20,18,20,20" Spacing="16">
+                        <Label Text="Acude al módulo de atención de la Biblioteca UTS con tu credencial escolar vigente para restablecer tu acceso."
+                               TextColor="#222222"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center" />
+
+                        <Button Text="Entendido"
+                                Command="{Binding CerrarModalRecuperarCommand}"
+                                BackgroundColor="#6A132F"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="15"
+                                HeightRequest="44"
+                                CornerRadius="12" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- MODAL 2: AVISO / ERROR DE INICIO DE SESIÓN -->
+        <Grid IsVisible="{Binding MostrarModalError}"
+              BackgroundColor="#801E1E1E"
+              ZIndex="10">
+
+            <Border BackgroundColor="#FAF2F4"
+                    Stroke="#6A132F"
+                    StrokeThickness="1.5"
+                    Margin="28"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="0">
+                    <Grid BackgroundColor="#6A132F" Padding="18,14">
+                        <Label Text="{Binding TituloModalError}"
+                               TextColor="White"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </Grid>
+
+                    <VerticalStackLayout Padding="20,18,20,20" Spacing="16">
+                        <Label Text="{Binding MensajeModalError}"
+                               TextColor="#222222"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center" />
+
+                        <Button Text="Aceptar"
+                                Command="{Binding CerrarModalErrorCommand}"
+                                BackgroundColor="#6A132F"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="15"
+                                HeightRequest="44"
+                                CornerRadius="12" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
     </Grid>
 </ContentPage>

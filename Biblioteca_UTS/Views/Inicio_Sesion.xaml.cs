@@ -1,9 +1,12 @@
+using Biblioteca_UTS.ViewModels;
+
 namespace Biblioteca_UTS.Views;
 
-public partial class NewPage1 : ContentPage
+public partial class Inicio_Sesion : ContentPage
 {
-	public NewPage1()
-	{
-		InitializeComponent();
-	}
+    public Inicio_Sesion(LoginViewModel viewModel)
+    {
+        InitializeComponent();
+        BindingContext = viewModel;
+    }
 }
